@@ -3855,6 +3855,46 @@
       "path": "media/photos/cholent-pulled-beef-685-20261126--1bdd42112d4ed813.avif",
       "sha256": "1bdd42112d4ed8131c94ff5fb3fa4b4df5932e31a4ba8b3adaad13744803b8da",
       "bytes": 152312
+    },
+    "friends-686-halva-20261129": {
+      "path": "media/photos/friends-686-halva-20261129--3279a3f0d66c0955.avif",
+      "sha256": "3279a3f0d66c09554479ad9c6bbe03dcde7949da0e26057806c914f6bb6f9d5c",
+      "bytes": 95560
+    },
+    "friends-687-wafer-20261129": {
+      "path": "media/photos/friends-687-wafer-20261129--9d547fd74eb6f494.avif",
+      "sha256": "9d547fd74eb6f4946751dd8d0400ae90936abee14c5ff71e5f8ecdc9e5f7f5d8",
+      "bytes": 79285
+    },
+    "friends-688-kef-20261129": {
+      "path": "media/photos/friends-688-kef-20261129--8035c94b04d7857f.avif",
+      "sha256": "8035c94b04d7857f86786f4d9df94c00aca15ebb4cb62c2a7e7792e43854f928",
+      "bytes": 63115
+    },
+    "friends-689-bark-20261129": {
+      "path": "media/photos/friends-689-bark-20261129--a03aab88004a1e83.avif",
+      "sha256": "a03aab88004a1e8305e69a0045e337f2a908956c4487c307e2ab01ea5b78ca70",
+      "bytes": 88273
+    },
+    "friends-690-cake-20261129": {
+      "path": "media/photos/friends-690-cake-20261129--005d9f2c99100da9.avif",
+      "sha256": "005d9f2c99100da96da48beb2c40a94d19935b343e3c70e05f08065518400902",
+      "bytes": 91273
+    },
+    "friends-691-menorah-20261129": {
+      "path": "media/photos/friends-691-menorah-20261129--d5cad9303aebe4c1.avif",
+      "sha256": "d5cad9303aebe4c155d9a66261455a0cc346f805ae176f3f3f6a72dcfeecbfd1",
+      "bytes": 74303
+    },
+    "friends-692-nuts-20261129": {
+      "path": "media/photos/friends-692-nuts-20261129--4cc42f59ed63035f.avif",
+      "sha256": "4cc42f59ed63035f51377c41c5a8e073c23f10285b96ce008255cec58296243c",
+      "bytes": 70902
+    },
+    "friends-693-uu-20261129": {
+      "path": "media/photos/friends-693-uu-20261129--9e725268fbffb9d6.avif",
+      "sha256": "9e725268fbffb9d6e8b8105f454a9cb932cd28dfe5405d17060fe3e69c32f9b8",
+      "bytes": 46760
     }
   },
   "scans": {}
