@@ -3895,6 +3895,11 @@
       "path": "media/photos/friends-693-uu-20261129--9e725268fbffb9d6.avif",
       "sha256": "9e725268fbffb9d6e8b8105f454a9cb932cd28dfe5405d17060fe3e69c32f9b8",
       "bytes": 46760
+    },
+    "friends-694-orange-juice-cake": {
+      "path": "media/photos/friends-694-orange-juice-cake--dadee4cf58cd9d6e.avif",
+      "sha256": "dadee4cf58cd9d6e7cb8a10061e753ebb96b97ef2d6a56c9fdcc4fb899b3fa57",
+      "bytes": 77558
     }
   },
   "scans": {}
