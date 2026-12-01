@@ -3905,6 +3905,11 @@
       "path": "media/photos/friends-695-cabbage-pecan-20261201--d3a14b89375eda62.avif",
       "sha256": "d3a14b89375eda62df5ab35342b49cb38bc954ff228f1b155bb3b0eef4048965",
       "bytes": 50153
+    },
+    "friends-696-lettuce-sweet-potato": {
+      "path": "media/photos/friends-696-lettuce-sweet-potato--d835de6a845e6323.avif",
+      "sha256": "d835de6a845e632378a26a83d1db0d95822ef8c844c46d2cf0785756f8506800",
+      "bytes": 117452
     }
   },
   "scans": {}
