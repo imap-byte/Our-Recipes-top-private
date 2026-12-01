@@ -3900,6 +3900,11 @@
       "path": "media/photos/friends-694-orange-juice-cake--dadee4cf58cd9d6e.avif",
       "sha256": "dadee4cf58cd9d6e7cb8a10061e753ebb96b97ef2d6a56c9fdcc4fb899b3fa57",
       "bytes": 77558
+    },
+    "friends-695-cabbage-pecan-20261201": {
+      "path": "media/photos/friends-695-cabbage-pecan-20261201--d3a14b89375eda62.avif",
+      "sha256": "d3a14b89375eda62df5ab35342b49cb38bc954ff228f1b155bb3b0eef4048965",
+      "bytes": 50153
     }
   },
   "scans": {}
