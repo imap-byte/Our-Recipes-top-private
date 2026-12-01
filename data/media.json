@@ -3915,6 +3915,11 @@
       "path": "media/photos/friends-697-eggplant-sweet-potato--035feab2d5bf9c7e.avif",
       "sha256": "035feab2d5bf9c7ebfef0e2556563e9ca5618b2c09860f7657610960cbeab28c",
       "bytes": 116166
+    },
+    "friends-698-chicken-strips": {
+      "path": "media/photos/friends-698-chicken-strips--3ec3a3024b47dfa0.avif",
+      "sha256": "3ec3a3024b47dfa0f48b6bf9e8b570566b308e3704657c9cb847c746019ead27",
+      "bytes": 87612
     }
   },
   "scans": {}
