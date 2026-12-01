@@ -3910,6 +3910,11 @@
       "path": "media/photos/friends-696-lettuce-sweet-potato--d835de6a845e6323.avif",
       "sha256": "d835de6a845e632378a26a83d1db0d95822ef8c844c46d2cf0785756f8506800",
       "bytes": 117452
+    },
+    "friends-697-eggplant-sweet-potato": {
+      "path": "media/photos/friends-697-eggplant-sweet-potato--035feab2d5bf9c7e.avif",
+      "sha256": "035feab2d5bf9c7ebfef0e2556563e9ca5618b2c09860f7657610960cbeab28c",
+      "bytes": 116166
     }
   },
   "scans": {}
