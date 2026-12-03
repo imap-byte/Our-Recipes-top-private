@@ -66,6 +66,19 @@ def main():
         filters.get_by_role('button', name='לביבות', exact=True).click()
         assert filters.get_by_role('button', name='לביבות', exact=True).get_attribute('aria-pressed') == 'true'
         assert holiday.locator('#recipes .coverbtn[data-open="452"]').count() == 0
+        assert holiday.locator('#recipes .coverbtn[data-open="513"]').is_visible()
+        filters.get_by_role('button', name='מאכלים חלביים', exact=True).click()
+        search = holiday.locator('#search')
+        for query, recipe_id in [
+            ('פשטידת פטריות וגבינות', 52),
+            ('תפוחי אדמה ממולאים גבינות', 291),
+            ('פשטידת בצל חלבית', 699),
+        ]:
+            search.fill(query)
+            assert holiday.locator(f'#recipes .coverbtn[data-open="{recipe_id}"]').is_visible()
+        search.fill('פשטידת בטטה ופטריות')
+        assert holiday.locator('#recipes .coverbtn[data-open="454"]').count() == 0
+        search.fill('')
         holiday.clock.fast_forward(61_000)
         assert not banner.is_visible()
         assert not filters.is_visible()

@@ -3920,6 +3920,11 @@
       "path": "media/photos/friends-698-chicken-strips--3ec3a3024b47dfa0.avif",
       "sha256": "3ec3a3024b47dfa0f48b6bf9e8b570566b308e3704657c9cb847c746019ead27",
       "bytes": 87612
+    },
+    "recipe-699-dairy-onion-casserole": {
+      "path": "media/photos/recipe-699-dairy-onion-casserole--ac9993a859d17cd0.avif",
+      "sha256": "ac9993a859d17cd0297df06f323ff70f678ffc251c8ee0731e6b5e57cbaac6b6",
+      "bytes": 149193
     }
   },
   "scans": {}
