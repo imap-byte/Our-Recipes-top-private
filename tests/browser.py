@@ -51,6 +51,30 @@ def main():
         assert page.locator('#sidebar-nav .navcount').first.inner_text()==str(len(data['recipes']))
         print('PASS project subpath, initial count and categories')
 
+        holiday = browser.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+        holiday.clock.install(time='2026-12-12T15:15:00Z')
+        ready(holiday, base)
+        banner = holiday.locator('#hanukkah-banner')
+        assert banner.is_visible()
+        for group, recipe_id in [
+            ('מאכלים חלביים', 660), ('לביבות', 512), ('סופגניות', 452)
+        ]:
+            banner.get_by_role('button', name=group, exact=True).click()
+            assert holiday.locator('#results-title').inner_text() == f'חנוכה · {group}'
+            assert holiday.locator(f'#recipes .coverbtn[data-open="{recipe_id}"]').is_visible()
+        filters = holiday.locator('#hanukkah-filters')
+        filters.get_by_role('button', name='לביבות', exact=True).click()
+        assert filters.get_by_role('button', name='לביבות', exact=True).get_attribute('aria-pressed') == 'true'
+        assert holiday.locator('#recipes .coverbtn[data-open="452"]').count() == 0
+        holiday.clock.fast_forward(61_000)
+        assert not banner.is_visible()
+        assert not filters.is_visible()
+        assert holiday.locator('#results-title').inner_text() == 'כל המתכונים'
+        ready(holiday, base)
+        assert not banner.is_visible()
+        holiday.close()
+        print('PASS Hanukkah categories on mobile and automatic expiration without reload')
+
         # The opening screen offers a quick search only while the sticky toolbar is not visible.
         page.set_viewport_size({'width':1440,'height':590})
         page.evaluate('window.scrollTo(0,0)')

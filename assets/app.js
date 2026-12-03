@@ -12,6 +12,18 @@ const CAKE_PARENT='עוגות ועוגיות';
 const CAKE_SUBCATS=['הכל','עוגות חלביות','עוגיות'];
 const cakeCount=(sub)=>recipes.filter(r=>r.cat===CAKE_PARENT&&(sub==='הכל'||r.subcat===sub)).length;
 let fishKind='הכל',cakeSubcat='הכל';
+const HANUKKAH_CATEGORY = 'חנוכה';
+// End of Hanukkah 5787 in Jerusalem, at the conclusion of Shabbat.
+const HANUKKAH_END = Date.parse('2026-12-12T17:16:00+02:00');
+const HANUKKAH_GROUPS = [
+  {label: 'מאכלים חלביים', includes: r => r.cat === 'חלבי' || r.subcat === 'עוגות חלביות'},
+  {label: 'לביבות', includes: r => /לביב(?:ה|ות)/.test(hanukkahNames(r))},
+  {label: 'סופגניות', includes: r => /סופגנ(?:ייה|יה|ית|יות)|ספינג/.test(hanukkahNames(r))},
+];
+let hanukkahGroup = 'הכל';
+function hanukkahNames(recipe) {
+  return norm([recipe.title, ...(recipe.aliases || [])].join(' '));
+}
 const FISH_KINDS=['הכל','סלמון','מושט','טונה','סטייק טונה'];
 const PAGE_SIZE=48;
 let chosen='הכל',favoritesOnly=false,query='',sort='popular',year='all',limit=PAGE_SIZE,active=null,prevFocus=null;
@@ -31,7 +43,11 @@ function setup(){
  $('hero-photo').src=photos['focaccia'];
  $('sidebar-nav').innerHTML=categories.map((c,i)=>`<button type="button" class="navitem ${i===0?'active':''}" data-cat="${html(c)}"><span class="navicon">${ICONS[i]}</span><span>${html(i===0?'כל המתכונים':c)}</span><span class="navcount">${catCount(c)}</span></button>`).join('');
  $('category-cards').innerHTML=categories.slice(1).map(c=>`<button type="button" class="catbox" data-cat="${html(c)}"><img class="catphoto" src="${photos[CATPIC[c]]}" alt="תמונת המחשה לקטגוריית ${html(c)}"/><div class="cattext"><strong>${html(c)}</strong><small>${catCount(c)} מתכונים</small></div></button>`).join('');
- document.querySelectorAll('[data-cat]').forEach(el=>el.addEventListener('click',()=>{chosen=el.dataset.cat;fishKind='הכל';cakeSubcat='הכל';favoritesOnly=false;limit=PAGE_SIZE;render();$('search-scroll-anchor').scrollIntoView({behavior:'smooth',block:'start'})}));
+ document.querySelectorAll('[data-cat]').forEach(el => el.addEventListener('click', () => {
+   chooseCategory(el.dataset.cat);
+   scrollToResults();
+ }));
+ setupHanukkah();
  const updateSearch=(e)=>{query=e.target.value;const other=e.target.id==='search'?'top-search-input':'search';$(other).value=query;limit=PAGE_SIZE;render()};
  $('search').addEventListener('input',updateSearch);
  $('top-search-input').addEventListener('input',updateSearch);
@@ -69,6 +85,57 @@ function setup(){
  window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#recipe-(\d+)$/);if(m){let id=+m[1];if(ids.has(resolveId(id)))openRecipe(resolveId(id),false)}else if(active)closeRecipe(false)});
  const initial=location.hash.match(/^#recipe-(\d+)$/);if(initial&&ids.has(resolveId(+initial[1])))openRecipe(resolveId(+initial[1]),false);
  render();
+}
+function chooseCategory(category, holidayGroup = 'הכל') {
+ chosen = category;
+ fishKind = 'הכל';
+ cakeSubcat = 'הכל';
+ hanukkahGroup = holidayGroup;
+ favoritesOnly = false;
+ limit = PAGE_SIZE;
+ render();
+}
+function scrollToResults() {
+ $('search-scroll-anchor').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function setupHanukkah() {
+ const banner = $('hanukkah-banner');
+ const links = $('hanukkah-links');
+ const filters = $('hanukkah-filters');
+ for (const container of [links, filters]) {
+   for (const group of ['הכל', ...HANUKKAH_GROUPS.map(({label}) => label)]) {
+     const button = document.createElement('button');
+     button.type = 'button';
+     button.className = container === filters ? 'fish-chip' : 'hanukkah-link';
+     button.dataset.hanukkahGroup = group;
+     button.textContent = group === 'הכל' ? 'כל מתכוני החג' : group;
+     button.addEventListener('click', () => {
+       if (Date.now() >= HANUKKAH_END) return;
+       chooseCategory(HANUKKAH_CATEGORY, group);
+       if (container === links) scrollToResults();
+     });
+     container.append(button);
+   }
+ }
+ let expirationTimer;
+ function updateHanukkahAvailability() {
+   clearTimeout(expirationTimer);
+   const timeLeft = HANUKKAH_END - Date.now();
+   banner.classList.toggle('hidden', timeLeft <= 0);
+   if (timeLeft <= 0) {
+     if (chosen === HANUKKAH_CATEGORY) {
+       chosen = 'הכל';
+       hanukkahGroup = 'הכל';
+       limit = PAGE_SIZE;
+       render();
+     }
+     return;
+   }
+   expirationTimer = setTimeout(updateHanukkahAvailability, Math.min(timeLeft, 2_147_483_647));
+ }
+ document.addEventListener('visibilitychange', updateHanukkahAvailability);
+ window.addEventListener('pageshow', updateHanukkahAvailability);
+ updateHanukkahAvailability();
 }
 // Build the strip from the live recipe list, including approved build-time additions.
 // New IDs are assigned as recipes are published; no maintenance list is required.
@@ -110,8 +177,12 @@ function setupLatestRecipes(){
    if(button)openRecipe(Number(button.dataset.latestOpen));
  });
 }
-function clearFilters(){chosen='הכל';fishKind='הכל';cakeSubcat='הכל';favoritesOnly=false;query='';sort='popular';year='all';limit=PAGE_SIZE;$('search').value='';$('top-search-input').value='';$('sort').value='popular';$('year').value='all';render()}
-function matches(r){if(chosen!=='הכל'&&r.cat!==chosen)return false;if(chosen===CAKE_PARENT&&cakeSubcat!=='הכל'&&r.subcat!==cakeSubcat)return false;if(chosen==='דגים'&&fishKind!=='הכל'&&!norm(r.title).includes(norm(fishKind)))return false;if(favoritesOnly&&!favorites.has(r.id))return false;if(year!=='all'&&String(r.year)!==year)return false;
+function clearFilters(){chosen='הכל';fishKind='הכל';cakeSubcat='הכל';hanukkahGroup='הכל';favoritesOnly=false;query='';sort='popular';year='all';limit=PAGE_SIZE;$('search').value='';$('top-search-input').value='';$('sort').value='popular';$('year').value='all';render()}
+function matches(r){
+ if (chosen === HANUKKAH_CATEGORY) {
+   if (!HANUKKAH_GROUPS.some(({label, includes}) => (hanukkahGroup === 'הכל' || hanukkahGroup === label) && includes(r))) return false;
+ } else if (chosen !== 'הכל' && r.cat !== chosen) return false;
+ if(chosen===CAKE_PARENT&&cakeSubcat!=='הכל'&&r.subcat!==cakeSubcat)return false;if(chosen==='דגים'&&fishKind!=='הכל'&&!norm(r.title).includes(norm(fishKind)))return false;if(favoritesOnly&&!favorites.has(r.id))return false;if(year!=='all'&&String(r.year)!==year)return false;
  if(!norm(query))return true;const words=norm(query).split(/\s+/).filter(Boolean);
  const hay=norm([r.title,...(r.aliases||[]),r.cat,r.year,...r.ingredients,...r.steps,r.note,r.author,r.creditLabel,r.sourceSharer].join(' '));return words.every(x=>hay.includes(x));}
 function getResults(){const items=recipes.filter(matches);
@@ -120,6 +191,13 @@ function getResults(){const items=recipes.filter(matches);
  else if(sort==='az')items.sort((a,b)=>a.title.localeCompare(b.title,'he'));
  return items;}
 function render(){
+ const showingHanukkah = chosen === HANUKKAH_CATEGORY && !favoritesOnly;
+ $('hanukkah-filters').classList.toggle('hidden', !showingHanukkah);
+ document.querySelectorAll('[data-hanukkah-group]').forEach(button => {
+   const pressed = showingHanukkah && button.dataset.hanukkahGroup === hanukkahGroup;
+   button.classList.toggle('active', pressed);
+   button.setAttribute('aria-pressed', String(pressed));
+ });
  $('fish-subtypes').classList.toggle('hidden',chosen!=='דגים'||favoritesOnly);
  $('cake-subtypes').classList.toggle('hidden',chosen!==CAKE_PARENT||favoritesOnly);
  if(chosen===CAKE_PARENT&&!favoritesOnly){
@@ -133,7 +211,7 @@ function render(){
  }
  let filtered=getResults();let display=filtered.slice(0,limit);
  $('result-count').textContent='';
- $('results-title').textContent=favoritesOnly?'♡ המתכונים שסימנת':chosen==='הכל'?'כל המתכונים':chosen===CAKE_PARENT&&cakeSubcat!=='הכל'?cakeSubcat:chosen;
+ $('results-title').textContent=favoritesOnly?'♡ המתכונים שסימנת':chosen==='הכל'?'כל המתכונים':showingHanukkah&&hanukkahGroup!=='הכל'?`חנוכה · ${hanukkahGroup}`:chosen===CAKE_PARENT&&cakeSubcat!=='הכל'?cakeSubcat:chosen;
  $('clear').classList.toggle('hidden',!(chosen!=='הכל'||fishKind!=='הכל'||cakeSubcat!=='הכל'||favoritesOnly||query||year!=='all'||sort!=='popular'));
  $('fav-top').textContent=favoritesOnly?'♥ הצגת כל המתכונים':'♡ המועדפים שלי';
  document.querySelectorAll('[data-cat]').forEach(el=>{el.classList.toggle(el.classList.contains('navitem')?'active':'chosen',el.dataset.cat===chosen&&!favoritesOnly)});

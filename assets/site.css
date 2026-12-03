@@ -113,3 +113,37 @@
 .top-search.toolbar-visible{visibility:hidden;pointer-events:none}
 @media(max-width:780px){.top-search{margin:0 0 14px;gap:7px}.top-search .searchbox{min-height:44px}.top-search-submit{min-height:44px;padding:0 14px;font-size:12px}}
 @media print{.top-search{display:none!important}}
+
+.hanukkah-banner{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:14px 24px;
+ margin:0 0 18px;
+ padding:16px clamp(16px,3vw,32px);
+ border:1px solid #47708c;
+ border-radius:20px;
+ background:linear-gradient(115deg,#18354e,#244e6c);
+ color:#fff6e0;
+ box-shadow:var(--shadow);
+}
+.hanukkah-banner h2{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.2}
+.hanukkah-links{display:flex;flex-wrap:wrap;gap:8px}
+.hanukkah-link{
+ min-height:42px;
+ padding:8px 14px;
+ border:1px solid #aebecb;
+ border-radius:20px;
+ background:#234561;
+ color:#fff;
+ font-size:14px;
+ font-weight:700;
+}
+.hanukkah-link:first-child,.hanukkah-link:hover,.hanukkah-link.active{
+ border-color:#f5d493;
+ background:#f5d493;
+ color:#213649;
+}
+.hanukkah-link:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media print{.hanukkah-banner,#hanukkah-filters{display:none!important}}
