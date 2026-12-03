@@ -15,9 +15,18 @@ let fishKind='הכל',cakeSubcat='הכל';
 const HANUKKAH_CATEGORY = 'חנוכה';
 // End of Hanukkah 5787 in Jerusalem, at the conclusion of Shabbat.
 const HANUKKAH_END = Date.parse('2026-12-12T17:16:00+02:00');
+// Recipes with dairy in their published preparation, filed under other categories.
+const HANUKKAH_DAIRY_RECIPES = new Set([
+  52, 54, 293, 296, 297, 491, 516, 618, 699, // Pies and casseroles
+  50, 291, 292, 482, 621, // Side dishes
+  261, 437, 597, 696, 697, // Salads
+  24, 321, 399, 620, // Breads and savory pastries
+  63, 73, 81, 155, 264, 275, 452, 453, 455, 457, 458, 468, 484, 485, 486,
+  494, 495, 518, 521, 530, 531, 575, 576, 592, 613, 655, 656, 692, // Sweets
+]);
 const HANUKKAH_GROUPS = [
-  {label: 'מאכלים חלביים', includes: r => r.cat === 'חלבי' || r.subcat === 'עוגות חלביות'},
-  {label: 'לביבות', includes: r => /לביב(?:ה|ות)/.test(hanukkahNames(r))},
+  {label: 'מאכלים חלביים', includes: r => r.cat === 'חלבי' || r.subcat === 'עוגות חלביות' || HANUKKAH_DAIRY_RECIPES.has(r.id)},
+  {label: 'לביבות', includes: r => /לביב(?:ה|ות)|לטקעס/.test(hanukkahNames(r))},
   {label: 'סופגניות', includes: r => /סופגנ(?:ייה|יה|ית|יות)|ספינג/.test(hanukkahNames(r))},
 ];
 let hanukkahGroup = 'הכל';
