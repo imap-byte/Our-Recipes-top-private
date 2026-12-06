@@ -3925,6 +3925,41 @@
       "path": "media/photos/recipe-699-dairy-onion-casserole--ac9993a859d17cd0.avif",
       "sha256": "ac9993a859d17cd0297df06f323ff70f678ffc251c8ee0731e6b5e57cbaac6b6",
       "bytes": 149193
+    },
+    "friends-700-tuna-20261206": {
+      "path": "media/photos/friends-700-tuna-20261206--d72609568212194a.avif",
+      "sha256": "d72609568212194ac5da01f70b0b8c7b539596b987a549109d0cf9b5702780fc",
+      "bytes": 125610
+    },
+    "friends-701-leon-20261206": {
+      "path": "media/photos/friends-701-leon-20261206--08d07dc20190f56e.avif",
+      "sha256": "08d07dc20190f56e2ba91f7c9650c51d618eb5e679bc958fff6b1f011cad4cf9",
+      "bytes": 107758
+    },
+    "friends-702-zipi-20261206": {
+      "path": "media/photos/friends-702-zipi-20261206--513d102e6aad7149.avif",
+      "sha256": "513d102e6aad714904e703b9aa4c51b23ce52c272dbf88a2c0ed2ee04f1d4c95",
+      "bytes": 108957
+    },
+    "friends-703-mush-20261206": {
+      "path": "media/photos/friends-703-mush-20261206--d50807d595749312.avif",
+      "sha256": "d50807d5957493121d8ae2de29dc20a4dbc84ade74132eda91e592b85f12aa66",
+      "bytes": 52965
+    },
+    "friends-704-cashew-20261206": {
+      "path": "media/photos/friends-704-cashew-20261206--801e38661d374c79.avif",
+      "sha256": "801e38661d374c79b9b8870a186139afe0fb9ba6bed47b0352cd0267c4b592a0",
+      "bytes": 107812
+    },
+    "friends-705-cran-20261206": {
+      "path": "media/photos/friends-705-cran-20261206--5b54e6920c0d97e1.avif",
+      "sha256": "5b54e6920c0d97e17c39a23670a3db7d32b13b0c6c055892e3e47edabfaf87a2",
+      "bytes": 114224
+    },
+    "friends-706-tort-20261206": {
+      "path": "media/photos/friends-706-tort-20261206--79321da2eb3b0032.avif",
+      "sha256": "79321da2eb3b0032a341e99a626f310f3d74c0983afb8f6c82cefb5b75e56934",
+      "bytes": 75591
     }
   },
   "scans": {}
