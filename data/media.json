@@ -3960,6 +3960,11 @@
       "path": "media/photos/friends-706-tort-20261206--79321da2eb3b0032.avif",
       "sha256": "79321da2eb3b0032a341e99a626f310f3d74c0983afb8f6c82cefb5b75e56934",
       "bytes": 75591
+    },
+    "friends-707-gili-dressing": {
+      "path": "media/photos/friends-707-gili-dressing--e7e32e97ef08b268.avif",
+      "sha256": "e7e32e97ef08b268991eed79ca6a18259a70fd3954cdd2449a082bdd75607058",
+      "bytes": 14233
     }
   },
   "scans": {}
