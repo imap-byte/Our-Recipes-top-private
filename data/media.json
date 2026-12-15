@@ -3965,6 +3965,16 @@
       "path": "media/photos/friends-707-gili-dressing--e7e32e97ef08b268.avif",
       "sha256": "e7e32e97ef08b268991eed79ca6a18259a70fd3954cdd2449a082bdd75607058",
       "bytes": 14233
+    },
+    "friends-708-roasted-vegetable-pasta": {
+      "path": "media/photos/friends-708-roasted-vegetable-pasta--bd6c35460bbc2a8a.avif",
+      "sha256": "bd6c35460bbc2a8a84acb961df8ef5ce3b6b11e5965c0226c2888510243fb5ba",
+      "bytes": 37661
+    },
+    "friends-709-caramelized-sweet-potato-soup": {
+      "path": "media/photos/friends-709-caramelized-sweet-potato-soup--b3bad37798f402dc.avif",
+      "sha256": "b3bad37798f402dcfa18fca4ae8f3139a0d549b5e7bc7c9601d0e484f76c46de",
+      "bytes": 20792
     }
   },
   "scans": {}
